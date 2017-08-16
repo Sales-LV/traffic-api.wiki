@@ -12,10 +12,16 @@ The guide has a quick overview of the API and has an examples of the most common
 --------------------
 This page describes the general information about making any API call and common errors.
 
-[[Client libraries]]
-----------------
-* [[PHP|PHP API library]] (PHP 5.2 and up)
+API operations
+--------------
+
+The operations you can do with this API are:
+
+### Messaging 
+
+- [[Messaging:Send]] for sending SMS messages
+- [[Messaging:NumberLookup]] for realtime lookup of number data, like current roaming status, which operator the number belongs to, etc.
 
 Questions, feedback and support
-------------------------------
+-------------------------------
 Please write to support@sales.lv with any feedback, questions or suggestions that might arise.
