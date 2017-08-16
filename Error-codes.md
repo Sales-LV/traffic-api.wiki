@@ -2,10 +2,11 @@
 These are common error codes that could be returned for any API call. Some other operation-specific errors might be encountered too but those are described in their respective pages.
 
 **ERROR_OK (0)**: No error, indicates a successful API request.  
-**ERROR_ACTION_NOT_FOUND (3)**: Invalid or non-existent action was requested. This could indicate a malformed request URL.
+**ERROR_ACTION_NOT_FOUND (3)**: Invalid or non-existent action was requested. This could indicate a malformed request URL.  
 **ERROR_INTERNAL (4)**: Internal system error. If an error like this persists, please contact our support and provide the information about the API request you made.  
 **ERROR_UNKNOWN (5)**: Unknown error. This can happen in cases when the request calls upon a third party system, for example, when sending SMS messages or making number lookups, which returns an unknown status code.  
-**ERROR_OTHER (6)**: Similar to ERROR_UNKNOWN - this can happen when an unknown or overly generic status code is received from an upstream provider.
+**ERROR_OTHER (6)**: Similar to ERROR_UNKNOWN - this can happen when an unknown or overly generic status code is received from an upstream provider.  
+**ERROR_SERVICE_NOT_ENABLED (7)**: The service you're trying to use is not enabled for your account.
 
 ### Authentication errors
 
