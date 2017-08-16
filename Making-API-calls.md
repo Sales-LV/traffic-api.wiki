@@ -1,58 +1,40 @@
-Each API call is a HTTP request, either GET for most data retrieval requests or POST for anything that can write/change any data.
+Every API call is an HTTP request to a specific endpoint depending on the operation you want to do.
 
 The structure of the request is that the URL will contain everything needed to determine the operation you want to make or data to retrieve, and the request body will contain any parameters necessary (if applicable). I.e., every operation (SMS or email sending, contact management, etc.) will have it's own URL.
 
-The URL also contains your API key and the API version you want to use. The API key will be provided to you but the API version is the same for everyone. Currently, the latest version (and the version specified in examples) is 2.0. The version number is included in the request to maintain compatibility, should any backwards-incompatible changes be introduced into the API.
+The URL also contains the API version you want to use. Currently, the latest version (and the version specified in examples) is 2.0. The version number is incremented when any backwards-incompatible changes occur so you can still keep making calls to the version you've built your app against and they will be compatible
 
 The basic URL structure is:
 
-    https://traffic.sales.lv/API:[VERSION](:[FORMAT])/Key:[KEY]/[SECTION]:[OPERATION]
+    https://traffic.sales.lv/API:[VERSION]/[SECTION]:[OPERATION]
 
 * _VERSION_ is API version number to maintain compatibility when changes to the API are made. If not specified, it defaults to the latest version (currently 1.0). (Note: changes to the API may be made without increasing the version number, if those changes don't break compatibility).
-* _FORMAT_ is data exchange format. Currently we support JSON and XML. To indicate a particular data format, you should put "json" or "xml" here. This part can also be omitted and the API will default to JSON.
-* _KEY_ is your API key, we'll use `1234567890abcdef` in the examples but obviously it isn't a real key.
-* _SECTION_ is the general part of the data you want to operate on, for example, `SMS` for SMS messages, `Email` for emails, `Contacts` for contact databases, etc.
-* _OPERATION_ is the name of the command you're issuing (for example, `Get` or `Add` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
+* _SECTION_ is the general part of the data you want to operate on, for example, `Messaging`, `Email`, `Contacts`, etc.
+* _OPERATION_ is the name of the command you're issuing (for example, `Send`, `Add`, `Delete` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
 
-So, an example request URL could be:
+So, an example request URL could be `https://traffic.sales.lv/API:2.0/Messaging:Send`
 
-    https://traffic.sales.lv/API:1.0:json/Key:1234567890abcdef/SMS:Send
+The response to any correct API request should be a JSON-encoded object. If you're using JSON, the easiest way to operate with that is to parse it into an associative array.
 
-or
+### Authentication
 
-    https://traffic.sales.lv/API:1.0:xml/Key:1234567890abcdef/SMS:Send
-
-The response to any correct API request should be a JSON-encoded object or XML content. If you're using JSON, the easiest way to operate with that is to parse it into an associative array. If you're using XML, the response content will always be included in a toplevel tag named *Traffic*.
-
-For example, if an API request like the one above will have an incorrect API key, this is what will be returned:
-
-    {"ErrNo":1,"Error":"'API Key \"1234567890abcdef\" not authorized for IP address \"127.0.0.1\" and campaign \"demo\""}
-
-or
-
-    <?xml version="1.0" encoding="utf-8"?>
-    <Traffic>
-        <ErrNo>1</ErrNo>
-        <Error><![CDATA[API Key "1234567890abcdef" not authorized for IP address "127.0.0.1" and campaign "demo"]]></Error>
-    </Traffic>
+To authenticate your requests you should use HTTP Basic authorization with your API account username as the username and the API key that is provided to you as the password.
 
 ### [[Request errors|Error codes]]
 
-The resulting data will differ for any successful request, however, unsuccessful requests will contain and element with the key of `ErrNo` containing error number and `Error` with a textual description. Error codes are listed [[here|Error codes]]
+The resulting data will differ for any successful request, however, unsuccessful requests will contain these elements:
+- `Error` with error number,
+- `ErrorCode` with a textual error code,
+- `ErrorDescription` with a human readable description of the error that has occurred.
 
-### PHP example
+Possible errors are listed [[here|Error codes]]
 
-    $API = new TrafficAPI('1234567890abcdef', 'demo');
-    $Result = $API -> SMS_Send();
-    if ($API -> ErrNo)
+### JSON example
+
     {
-        // Request failed
-        echo 'Error #'.$API -> ErrNo.': '.$API -> Error;
-    }
-    else
-    {
-        // Request successful
-        print_r($Result);
+         'Error': 1,
+         'ErrorCode': 'ERROR_KEY_UNAUTHORIZED',
+         'ErrorDescription': 'The API key you provided was not found'
     }
 
 ### About date and time values
