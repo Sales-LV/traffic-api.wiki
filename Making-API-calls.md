@@ -16,10 +16,6 @@ So, an example request URL could be `https://traffic.sales.lv/API:2.0/Messaging:
 
 The response to any correct API request should be a JSON-encoded object. If you're using JSON, the easiest way to operate with that is to parse it into an associative array.
 
-### Authentication
-
-To authenticate your requests you should use HTTP Basic authorization with your API account username as the username and the API key that is provided to you as the password.
-
 ### [[Request errors|Error codes]]
 
 The resulting data will differ for any successful request, however, unsuccessful requests will contain these elements:
@@ -36,6 +32,23 @@ Possible errors are listed [[here|Error codes]]
          'ErrorCode': 'ERROR_KEY_UNAUTHORIZED',
          'ErrorDescription': 'The API key you provided was not found'
     }
+
+### Authentication
+
+To authenticate your requests you should use [HTTP Basic authorization](https://en.wikipedia.org/wiki/Basic_access_authentication) with your API account username as the username and the API key that is provided to you as the password.
+
+You can authenticate by providing the authentication data in an "Authorize" header, for example:
+
+    Authorization: Basic base64("username":"key")
+
+or by putting them inside the request URL, e.g.:
+
+    https://username:key@traffic.sales.lv/API:2.0/Messaging:Send/
+
+In case of invalid authorization the response will have a "401 Unauthorized" status code, in addition to one of these errors:
+
+- ERROR_KEY_UNAUTHORIZED (1) if the username/API key you provided wasn't found at all
+- ERROR_IP_UNAUTHORIZED (2) if the API account isn't authorized to make API calls from the IP address you're using.
 
 ### About date and time values
 
