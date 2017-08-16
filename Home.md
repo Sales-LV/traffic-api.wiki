@@ -1,12 +1,8 @@
-Client API for Sales.lv Traffic service. Traffic is a platform for SMS sending to mobile phones worldwide.
+Client API for Sales.lv Traffic service. Traffic is a platform for SMS messaging to mobile phones worldwide and other related functionality
 
-This is a simple HTTP API where data is requested or manipulated with HTTP requests. We are also providing client libraries (currently only in PHP) to make work easier.
+This is a simple HTTP API where data is requested or manipulated with HTTP requests. Requests can be made as HTTP POST requests with a JSON body or as basic POST or GET requests.
 
-Once you've signed up for the Premium service, you'll be provided with an API key, required for making API calls.
-
-[[Quick start guide]]
----------------------
-The guide has a quick overview of the API and has an examples of the most common tasks you might use this API for.
+Once you've signed up for the Traffic service, you'll be provided with a username and an API key, required for making API calls.
 
 [[Making API calls]]
 --------------------
