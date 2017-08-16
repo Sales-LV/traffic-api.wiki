@@ -8,7 +8,7 @@ The basic URL structure is:
 
     https://traffic.sales.lv/API:[VERSION]/[SECTION]:[OPERATION]
 
-* _VERSION_ is API version number to maintain compatibility when changes to the API are made. If not specified, it defaults to the latest version (currently 1.0). (Note: changes to the API may be made without increasing the version number, if those changes don't break compatibility).
+* _VERSION_ is API version number to maintain compatibility when changes to the API are made. If not specified, it defaults to the latest version (currently 2.0). (Note: changes to the API may be made without increasing the version number, if those changes don't break compatibility).
 * _SECTION_ is the general part of the data you want to operate on, for example, `Messaging`, `Email`, `Contacts`, etc.
 * _OPERATION_ is the name of the command you're issuing (for example, `Send`, `Add`, `Delete` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
 
