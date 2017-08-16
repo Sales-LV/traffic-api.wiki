@@ -20,7 +20,7 @@ The response to any correct API request should be a JSON-encoded object. If you'
 
 You should set a `Content-Type` header to indicate the format in which you'll be passing the data. Currently the options are either a JSON-encoded POST body (recommended,) or URL-encoded POST body, or a GET request with the parameters passed in the URL.
 
-If you're passing the data as a JSON-encoded POST body (recommended,) you should set the `Content-Type` to `application/json`. In this case a request could look like this:
+If you're passing the data as a JSON-encoded POST body (recommended) you should set the `Content-Type` to `application/json`. In this case a request could look like this:
 
     POST /API:2.0/Messaging:NumberLookup/
     Host: traffic.sales.lv
@@ -55,7 +55,7 @@ The resulting data will differ for any successful request, however, unsuccessful
 
 Possible errors are listed [[here|Error codes]]
 
-### JSON example
+### Example of a returned error object
 
     {
          'Error': 1,
