@@ -9,12 +9,42 @@ The basic URL structure is:
     https://traffic.sales.lv/API:[VERSION]/[SECTION]:[OPERATION]
 
 * _VERSION_ is API version number to maintain compatibility when changes to the API are made. If not specified, it defaults to the latest version (currently 2.0). (Note: changes to the API may be made without increasing the version number, if those changes don't break compatibility).
-* _SECTION_ is the general part of the data you want to operate on, for example, `Messaging`, `Email`, `Contacts`, etc.
+* _SECTION_ is the general part of the data you want to operate on, for example, [`Messaging`](https://github.com/Sales-LV/traffic-api/wiki#messaging), `Email`, `Contacts`, etc.
 * _OPERATION_ is the name of the command you're issuing (for example, `Send`, `Add`, `Delete` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
 
 So, an example request URL could be `https://traffic.sales.lv/API:2.0/Messaging:Send`
 
 The response to any correct API request should be a JSON-encoded object. If you're using JSON, the easiest way to operate with that is to parse it into an associative array.
+
+### Request content
+
+You should set a `Content-Type` header to indicate the format in which you'll be passing the data. Currently the options are either a JSON-encoded POST body (recommended,) or URL-encoded POST body, or a GET request with the parameters passed in the URL.
+
+If you're passing the data as a JSON-encoded POST body (recommended,) you should set the `Content-Type` to `application/json`. In this case a request could look like this:
+
+    POST /API:2.0/Messaging:NumberLookup/
+    Host: traffic.sales.lv
+    Authorization: Basic xxxx
+    Content-Type: application/json
+
+    {'Number': XXXXXXXXXXX}
+
+You could also set the Content-Type to `application/x-www-form-urlencoded` and pass the data as an URL-encoded query string. In this case both POST and GET requests are possible, i.e., the two examples below are functionally identical:
+
+    POST /API:2.0/Messaging:NumberLookup/ HTTP/1.1
+    Host: traffic.sales.lv
+    Authorization: Basic dXNlcm5hbWU6YXBpa2V5
+    Content-Type: application/x-www-form-urlencoded
+
+    Number=XXXXXXXXXXX
+
+    --- and ---
+  
+    GET /API:2.0/Messaging:NumberLookup/?Number=XXXXXXXXXXX HTTP/1.1
+    Host: traffic.sales.lv
+    Authorization: Basic dXNlcm5hbWU6YXBpa2V5
+
+The system will default to the second approach if no content type is set, however, we do recommend using JSON for your requests as that will permit more complex data structures.
 
 ### [[Request errors|Error codes]]
 
