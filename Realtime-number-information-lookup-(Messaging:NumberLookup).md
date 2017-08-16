@@ -1,4 +1,6 @@
-This operation lets you retrieve realtime information about a telephone number:
+This operation lets you retrieve realtime information about a telephone number. Note that this is a synchronous realtime operation during which a request is made to the mobile network to retrieve the data. The request can take a few seconds so we suggest limiting the number of parallel requests and setting longer timeouts for these requests.
+
+The information that you can retrieve is:
 - current subscriber status, e.g. whether the phone is available to the network, switched off, not assigned to any subscriber, etc.;
 - the current network the number belongs to;
 - if the number is currently roaming in a foreign network;
