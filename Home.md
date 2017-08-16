@@ -20,7 +20,7 @@ The operations you can do with this API are:
 ### Messaging 
 
 - [[Messaging:Send]] for sending SMS messages
-- [[Messaging:NumberLookup]] for realtime lookup of number data, like current roaming status, which operator the number belongs to, etc.
+- [[Messaging:NumberLookup|Realtime number information lookup (Messaging:NumberLookup)]] for realtime lookup of number data, like current roaming status, which operator the number belongs to, etc.
 
 Questions, feedback and support
 -------------------------------
